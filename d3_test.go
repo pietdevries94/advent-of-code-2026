@@ -43,3 +43,53 @@ func TestD3p1Real(t *testing.T) {
 	input := strings.TrimSuffix(string(b), "\n")
 	assert.Equal(t, 306, D3p1(input))
 }
+
+func TestD3p2Sample(t *testing.T) {
+	assert := assert.New(t)
+
+	assert.Equal(1, D3p2(`#...#
+.....
+.....
+.....
+#...#`))
+
+	assert.Equal(1, D3p2(`.#...
+....#
+.....
+#....
+...#.`))
+
+	assert.Equal(1, D3p2(`..#..
+.....
+#...#
+.....
+..#..`))
+
+	assert.Equal(6, D3p2(`#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#`))
+
+	assert.Equal(5, D3p2(`#.###
+.##.#
+##.##
+.#.#.
+.##.#`))
+
+	assert.Equal(196, D3p2(`#######
+#######
+#######
+#######
+#######
+#######
+#######`))
+}
+
+func TestD3p2Real(t *testing.T) {
+	b, _ := os.ReadFile("./d3.txt")
+	input := strings.TrimSuffix(string(b), "\n")
+	assert.Equal(t, 1254, D3p2(input))
+}

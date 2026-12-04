@@ -6,18 +6,15 @@ func D3p1(input string) int {
 	maxX := len(matrix)
 	maxY := len(matrix[0])
 
-	for x := range maxX - 1 {
-		for y := range maxY - 1 {
-			if matrix[x][y] == 0 {
+	for x := range maxX {
+		for y := range maxY {
+			if !matrix[x][y] {
 				continue
 			}
-			maxOffset := maxX - x
-			if maxYOffset := maxY - y; maxYOffset < maxOffset {
-				maxOffset = maxYOffset
-			}
+			maxOffset := min(maxX-x, maxY-y)
 
 			for offset := range maxOffset {
-				if offset > 0 && matrix[x][y+offset] == 1 && matrix[x+offset][y] == 1 && matrix[x+offset][y+offset] == 1 {
+				if offset > 0 && matrix[x][y+offset] && matrix[x+offset][y] && matrix[x+offset][y+offset] {
 					squaresFound += 1
 				}
 			}
@@ -27,19 +24,19 @@ func D3p1(input string) int {
 	return squaresFound
 }
 
-func inputToMatrix(input string) [][]int {
-	res := [][]int{}
-	line := []int{}
+func inputToMatrix(input string) [][]bool {
+	res := [][]bool{}
+	line := []bool{}
 
 	for _, r := range input {
 		switch r {
 		case '\n':
 			res = append(res, line)
-			line = []int{}
+			line = []bool{}
 		case '#':
-			line = append(line, 1)
+			line = append(line, true)
 		default:
-			line = append(line, 0)
+			line = append(line, false)
 		}
 	}
 
@@ -47,4 +44,41 @@ func inputToMatrix(input string) [][]int {
 		res = append(res, line)
 	}
 	return res
+}
+
+func D3p2(input string) int {
+	matrix := inputToMatrix(input)
+	safeMatrix := makeSafeMatrix(matrix)
+	squaresFound := 0
+	maxX := len(matrix)
+	maxY := len(matrix[0])
+
+	for x := range maxX {
+		for y := range maxY {
+			if !safeMatrix(x, y) {
+				continue
+			}
+			maxOffset := min(maxX-x, maxY-y)
+
+			for offset := range maxOffset {
+				maxRotate := min(maxX-x-offset, y+1)
+				for rotate := range maxRotate {
+					if offset > 0 && safeMatrix(x+rotate, y+offset) && safeMatrix(x+offset, y-rotate) && safeMatrix(x+offset+rotate, y+offset-rotate) {
+						squaresFound += 1
+					}
+				}
+			}
+		}
+	}
+
+	return squaresFound
+}
+
+func makeSafeMatrix(matrix [][]bool) func(x, y int) bool {
+	return func(x, y int) bool {
+		if x < 0 || y < 0 || x >= len(matrix) || y >= len(matrix[x]) {
+			return false
+		}
+		return matrix[x][y]
+	}
 }

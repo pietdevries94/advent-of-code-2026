@@ -83,10 +83,11 @@ func getD7CoordsForStr(raw map[string][]string, found map[string][]int, seen map
 	if from == nil {
 		return nil
 	}
-	from[0] += offset[0]
-	from[1] += offset[1]
+	res := make([]int, 2)
+	res[0] = from[0] + offset[0]
+	res[1] = from[1] + offset[1]
 
-	return from
+	return res
 }
 
 func inputToRawMap(input string) map[string][]string {

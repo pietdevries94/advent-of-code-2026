@@ -44,3 +44,35 @@ func TestD9p1Real(t *testing.T) {
 	input := strings.TrimSuffix(string(b), "\n")
 	assert.Equal(8086139415, D9p1(input))
 }
+
+func TestD9p2Sample(t *testing.T) {
+	assert := assert.New(t)
+
+	input := `...#..
+......
+F...F.
+L..7..
+......
+...#..`
+	assert.Equal(662985, D9p2(input))
+
+	input = `..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........`
+	assert.Equal(2663193, D9p2(input))
+}
+
+func TestD9p2Real(t *testing.T) {
+	assert := assert.New(t)
+
+	b, _ := os.ReadFile("./d9.txt")
+	input := strings.TrimSuffix(string(b), "\n")
+	assert.Equal(8086139415, D9p2(input))
+}
